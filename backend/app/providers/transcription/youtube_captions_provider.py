@@ -40,14 +40,14 @@ class YouTubeCaptionsProvider(TranscriptionProvider):
         try:
             # List available transcripts
             transcript_list = YouTubeTranscriptApi.list_transcripts(external_video_id)
-        except TranscriptsDisabled:
+        except TranscriptsDisabled as exc:
             raise TranscriptionError(
                 f"Captions disabled for video {external_video_id}"
-            )
-        except VideoUnavailable:
+            ) from exc
+        except VideoUnavailable as exc:
             raise TranscriptionError(
                 f"Video unavailable: {external_video_id}"
-            )
+            ) from exc
         except Exception as exc:
             raise TranscriptionError(
                 f"Failed to list captions for {external_video_id}: {exc}"
@@ -68,10 +68,10 @@ class YouTubeCaptionsProvider(TranscriptionProvider):
                     # Last resort: first available
                     transcript = next(iter(transcript_list))
                     language = transcript.language_code
-                except StopIteration:
+                except StopIteration as exc:
                     raise TranscriptionError(
                         f"No captions available for video {external_video_id}"
-                    )
+                    ) from exc
 
         try:
             raw_segments = transcript.fetch()

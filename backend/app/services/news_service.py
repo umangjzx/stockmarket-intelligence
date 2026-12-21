@@ -86,7 +86,7 @@ class NewsService:
             data = _parse_json(response.content)
             classifications = data.get("articles", [])
 
-            for article, classification in zip(articles, classifications):
+            for article, classification in zip(articles, classifications, strict=False):
                 await self._repo.apply_classification(
                     article.id,
                     sentiment=classification.get("sentiment", "neutral"),
