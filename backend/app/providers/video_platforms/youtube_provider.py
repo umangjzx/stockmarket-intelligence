@@ -10,8 +10,9 @@ Quota costs per call (against 10,000 daily units):
 Strategy: fetch uploads playlist from channel, iterate via playlistItems.list.
 """
 
+from datetime import datetime
+
 import isodate
-from datetime import UTC, datetime
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 

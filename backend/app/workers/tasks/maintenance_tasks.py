@@ -4,8 +4,6 @@ import asyncio
 import os
 import time
 
-import redis
-
 from app.core.celery_app import celery_app
 from app.core.config import settings
 from app.core.logging import get_logger

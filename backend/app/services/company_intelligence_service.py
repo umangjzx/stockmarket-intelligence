@@ -17,7 +17,7 @@ cache layer if request latency demands it once video volume grows.
 from app.core.exceptions import NotFoundError, ValidationError
 from app.models.company import Ticker
 from app.providers.llm.base import EmbeddingProvider, LLMProvider
-from app.providers.market_data.base import MarketDataProvider, STATEMENT_PERIODS, STATEMENT_TYPES
+from app.providers.market_data.base import STATEMENT_PERIODS, STATEMENT_TYPES, MarketDataProvider
 from app.repositories.analysis_repository import AnalysisRepository
 from app.repositories.company_repository import CompanyRepository
 from app.repositories.embedding_repository import EmbeddingRepository

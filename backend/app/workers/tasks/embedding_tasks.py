@@ -24,8 +24,8 @@ def chunk_and_embed(self: Task, video_id: int) -> dict:
 
 
 async def _embed_async(video_id: int) -> dict:
-    from app.db.session import create_worker_session
     from app.core.config import settings
+    from app.db.session import create_worker_session
     from app.services.embedding_service import EmbeddingService
 
     if settings.LLM_PROVIDER == "ollama":

@@ -16,7 +16,6 @@ actual API token counts are measured by the OpenAI response.
 from dataclasses import dataclass, field
 from decimal import Decimal
 
-
 # ~500 tokens ≈ 375 words; ~100 token overlap ≈ 75 words
 CHUNK_TOKEN_TARGET = 500
 OVERLAP_TOKENS = 100

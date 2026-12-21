@@ -13,9 +13,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.logging import get_logger
 from app.models.news_analyst import NewsArticle
+from app.prompts import news_classification as p
 from app.providers.llm.base import LLMProvider
 from app.providers.market_data.base import MarketDataProvider
-from app.prompts import news_classification as p
 from app.repositories.news_repository import NewsRepository
 
 logger = get_logger(__name__)

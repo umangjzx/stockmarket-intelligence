@@ -85,8 +85,8 @@ async def _run_whisper_async(video_id: int) -> dict:
     """Force Whisper-only transcription (skip YouTube captions attempt)."""
     from app.core.config import settings
     from app.core.exceptions import TranscriptionError
-    from app.repositories.video_repository import VideoRepository
     from app.repositories.transcript_repository import TranscriptRepository
+    from app.repositories.video_repository import VideoRepository
 
     async with create_worker_session() as session:
         video_repo = VideoRepository(session)

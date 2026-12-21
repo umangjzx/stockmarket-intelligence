@@ -6,6 +6,7 @@ all vectors in memory simultaneously. Avoids SIGKILL on large transcripts.
 """
 
 import gc
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -80,6 +81,7 @@ class EmbeddingService:
 
         # First clear any existing embeddings for this video
         from sqlalchemy import delete
+
         from app.models.embedding import Embedding
         await self._session.execute(
             delete(Embedding).where(Embedding.video_id == video_id)

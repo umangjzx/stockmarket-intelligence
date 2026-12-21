@@ -1,6 +1,7 @@
 """Pydantic schemas for reports and analytics."""
 
 from datetime import date, datetime
+
 from pydantic import BaseModel, ConfigDict
 
 

@@ -6,13 +6,11 @@ since Alembic doesn't natively support async engines. Models are auto-imported
 via the models package __init__ so autogenerate sees all tables.
 """
 
-import asyncio
 from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 from sqlalchemy.engine import Connection
-from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app.core.config import settings
 from app.db.base import Base
@@ -20,22 +18,22 @@ from app.db.base import Base
 # Import all models so Alembic autogenerate picks up every table.
 # Add new model files here as they are created.
 from app.models import (  # noqa: F401
+    actionable_insight,
     channel,
+    company,
+    daily_report,
+    embedding,
+    investment_thesis,
+    key_number,
+    quote,
+    sentiment,
+    summary,
+    task_log,
+    topic,
+    transcript,
+    user,
     video,
     video_stat_snapshot,
-    transcript,
-    company,
-    topic,
-    summary,
-    investment_thesis,
-    sentiment,
-    quote,
-    key_number,
-    actionable_insight,
-    embedding,
-    daily_report,
-    user,
-    task_log,
 )
 
 # Alembic Config object — provides access to values within alembic.ini

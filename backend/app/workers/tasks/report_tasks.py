@@ -1,7 +1,9 @@
 """Daily report generation task."""
 
 import asyncio
+
 from celery import Task
+
 from app.core.celery_app import celery_app
 from app.core.logging import get_logger
 
@@ -25,8 +27,9 @@ def generate_daily_report(self: Task, report_date: str | None = None) -> dict:
 
 async def _generate_async(report_date_str: str | None) -> dict:
     from datetime import date
-    from app.db.session import create_worker_session
+
     from app.core.config import settings
+    from app.db.session import create_worker_session
     from app.services.report_service import ReportService
 
     target_date = date.fromisoformat(report_date_str) if report_date_str else None

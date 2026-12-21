@@ -16,7 +16,7 @@ from app.core.security import require_admin_key
 from app.db.session import get_db
 from app.repositories.transcript_repository import TranscriptRepository
 from app.repositories.video_repository import VideoRepository
-from app.schemas.transcript import TranscriptSegmentListResponse, TranscriptResponse
+from app.schemas.transcript import TranscriptResponse, TranscriptSegmentListResponse
 from app.workers.tasks.transcript_tasks import fetch_captions, run_whisper
 
 router = APIRouter(tags=["transcripts"])

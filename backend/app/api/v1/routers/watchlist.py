@@ -8,15 +8,14 @@ from app.core.security and replace DEFAULT_USER_ID with the authenticated
 user's id everywhere below.
 """
 
-from pydantic import BaseModel, Field
-
 from fastapi import APIRouter, Depends, Query
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.config import settings
-from app.core.exceptions import NotFoundError, AlreadyExistsError
+from app.core.exceptions import AlreadyExistsError, NotFoundError
 from app.db.session import get_db
 from app.models.company import Ticker
 from app.models.user import Bookmark, Watchlist, WatchlistItem
@@ -165,6 +164,7 @@ async def watchlist_feed(
 ) -> dict:
     """Videos/insights relevant to tickers on this watchlist."""
     from sqlalchemy import func
+
     from app.models.company import VideoCompany
 
     wl_r = await db.execute(

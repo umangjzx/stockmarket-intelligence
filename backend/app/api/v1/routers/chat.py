@@ -15,7 +15,6 @@ import uuid
 from datetime import UTC, datetime
 
 import redis as redis_sync
-
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 

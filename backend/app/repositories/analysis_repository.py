@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.models.actionable_insight import ActionableInsight
-from app.models.company import Company, Ticker, VideoCompany
+from app.models.company import Company, VideoCompany
 from app.models.investment_thesis import InvestmentThesis
 from app.models.key_number import KeyNumber
 from app.models.quote import Quote

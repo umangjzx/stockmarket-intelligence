@@ -5,8 +5,7 @@ All OpenAI calls are logged with token counts and estimated cost
 (tracked against the video_id for per-video spend reporting).
 """
 
-from openai import AsyncOpenAI
-from openai import RateLimitError, APIError
+from openai import APIError, AsyncOpenAI, RateLimitError
 
 from app.core.config import settings
 from app.core.exceptions import ExternalServiceError, QuotaExceededError

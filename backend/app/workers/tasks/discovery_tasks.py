@@ -9,9 +9,9 @@ from app.core.celery_app import celery_app
 from app.core.logging import get_logger
 from app.db.session import create_worker_session
 from app.providers.video_platforms.youtube_provider import YouTubeProvider
+from app.repositories.channel_repository import ChannelRepository
 from app.services.channel_discovery_service import ChannelDiscoveryService
 from app.services.quota_tracker import QuotaTracker
-from app.repositories.channel_repository import ChannelRepository
 
 logger = get_logger(__name__)
 
@@ -112,9 +112,9 @@ def process_single_video_url(self, url: str) -> dict:
 
 async def _process_single_url_async(url: str) -> dict:
     """Fetch metadata via yt-dlp, persist to DB, enqueue pipeline."""
+    from app.providers.video_platforms.ytdlp_provider import YtdlpProvider
     from app.repositories.video_repository import VideoRepository
     from app.workers.pipeline import enqueue_pipeline_from
-    from app.providers.video_platforms.ytdlp_provider import YtdlpProvider
 
     async with create_worker_session() as session:
         video_repo = VideoRepository(session)

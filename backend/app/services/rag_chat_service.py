@@ -17,8 +17,8 @@ from datetime import datetime
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.logging import get_logger
-from app.providers.llm.base import EmbeddingProvider, LLMProvider
 from app.prompts import rag_answer as prompt_mod
+from app.providers.llm.base import EmbeddingProvider, LLMProvider
 from app.repositories.embedding_repository import EmbeddingRepository
 
 logger = get_logger(__name__)
@@ -152,9 +152,9 @@ class RagChatService:
     async def _get_channel_names(self, video_ids: set[int]) -> dict[int, str]:
         """Batch-fetch channel display names for a set of video IDs."""
         from sqlalchemy import select
-        from app.models.video import Video
-        from app.models.channel import Channel
         from sqlalchemy.orm import selectinload
+
+        from app.models.video import Video
 
         result = await self._session.execute(
             select(Video)

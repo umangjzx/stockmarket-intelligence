@@ -3,7 +3,7 @@
 from datetime import date, datetime
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel
 
 # "live" = just fetched from the provider, "cached" = served from Redis/Postgres
 # within its freshness window, "unavailable" = the graceful-fallback case —

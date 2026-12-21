@@ -7,15 +7,12 @@ This service is the single place that knows how to:
 3. Refresh stats for recently published videos
 """
 
-from datetime import UTC, datetime
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import settings
-from app.core.exceptions import AlreadyExistsError, NotFoundError
+from app.core.exceptions import AlreadyExistsError
 from app.core.logging import get_logger
 from app.models.channel import Channel
-from app.models.video import Video
 from app.providers.video_platforms.base import ChannelInfo, VideoInfo, VideoPlatformProvider
 from app.repositories.channel_repository import ChannelRepository
 from app.repositories.video_repository import VideoRepository

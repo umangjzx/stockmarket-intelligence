@@ -6,7 +6,7 @@ file via Pydantic Settings. Never hardcode secrets.
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, PostgresDsn, RedisDsn
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -102,6 +102,14 @@ class Settings(BaseSettings):
     )
     MARKET_QUOTE_CACHE_TTL_SECONDS: int = 30
     MARKET_WATCHED_REFRESH_MINUTES: int = 5
+
+    @model_validator(mode="after")
+    def _reject_placeholder_admin_key(self) -> "Settings":
+        # The placeholder is fine for local development but must never reach a
+        # deployed environment, where it would give anyone admin access.
+        if self.APP_ENV != "development" and self.ADMIN_API_KEY == "changeme-admin-key":
+            raise ValueError("ADMIN_API_KEY must be changed from the default when APP_ENV is not 'development'")
+        return self
 
     @property
     def is_production(self) -> bool:
