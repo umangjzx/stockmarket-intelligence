@@ -22,6 +22,7 @@ def build_analysis_chord(video_id: int):
     then calls mark_analysis_complete.
     """
     from celery import chord, group
+
     from app.workers.tasks import analysis_tasks as at
 
     return chord(
@@ -45,6 +46,7 @@ def build_full_pipeline(video_id: int):
       transcript → analysis chord → (embedding enqueued by chord callback)
     """
     from celery import chain
+
     from app.workers.tasks.transcript_tasks import fetch_captions
 
     return chain(

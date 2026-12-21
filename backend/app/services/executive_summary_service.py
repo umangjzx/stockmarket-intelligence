@@ -14,8 +14,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.logging import get_logger
 from app.models.news_analyst import ExecutiveSummary
-from app.providers.llm.base import LLMProvider
 from app.prompts import company_executive_summary as p
+from app.providers.llm.base import LLMProvider
 from app.repositories.executive_summary_repository import ExecutiveSummaryRepository
 
 logger = get_logger(__name__)

@@ -14,7 +14,9 @@
 
 **Cost:** FREE (10,000 quota units/day)
 
-### OpenAI API Key
+### OpenAI API Key (optional)
+
+> The default setup needs **no OpenAI key**: transcription and chat run on Groq (free tier) or a local Ollama model. See the README. Only follow this step if you want to use OpenAI models instead.
 1. Go to [OpenAI Platform](https://platform.openai.com/api-keys)
 2. Create new API key
 3. Copy the key (looks like: `sk-proj-...`)
@@ -28,9 +30,9 @@
 Edit `backend/.env`:
 
 ```bash
-# Replace these two lines:
+# Set your YouTube key (OPENAI_API_KEY only if you chose OpenAI above):
 YOUTUBE_API_KEY=AIzaSyA...your-actual-key...
-OPENAI_API_KEY=sk-proj-...your-actual-key...
+# OPENAI_API_KEY=sk-proj-...your-actual-key...
 ```
 
 **Optional:** Add financial YouTube channels to analyze:
@@ -342,6 +344,6 @@ Write-Host "YouTube quota used: $($quota.youtube.used_today) / $($quota.youtube.
 2. Verify health: `curl http://localhost:8000/health`
 3. View API docs: http://localhost:8000/docs
 4. Read full test plan: `E2E-TEST-PLAN.md`
-5. Check completion report: `PHASE1A-COMPLETION.md`
+5. Read the architecture notes in `docs/`
 
 **System is ready to use! 🚀**

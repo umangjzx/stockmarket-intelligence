@@ -10,11 +10,10 @@ Models in use:
 """
 
 import httpx
-from openai import AsyncOpenAI
-from openai import APIError
+from openai import APIError, AsyncOpenAI
 
 from app.core.config import settings
-from app.core.exceptions import ExternalServiceError, QuotaExceededError
+from app.core.exceptions import ExternalServiceError
 from app.core.logging import get_logger
 from app.providers.llm.base import EmbeddingProvider, LLMProvider, LLMResponse
 

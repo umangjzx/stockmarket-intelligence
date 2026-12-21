@@ -10,7 +10,7 @@ Celery tasks elsewhere in this codebase.
 """
 
 import asyncio
-from datetime import date, datetime, timezone
+from datetime import UTC, datetime
 
 import yfinance as yf
 
@@ -218,7 +218,7 @@ class YFinanceProvider(MarketDataProvider):
             # timezone (e.g. Asia/Kolkata for NSE) — this project's DB columns
             # are naive UTC, so convert rather than strip blindly.
             if py_ts.tzinfo is not None:
-                py_ts = py_ts.astimezone(timezone.utc).replace(tzinfo=None)
+                py_ts = py_ts.astimezone(UTC).replace(tzinfo=None)
             bars.append(OHLCVBar(
                 ts=py_ts,
                 open=float(row["Open"]),
@@ -434,7 +434,7 @@ class YFinanceProvider(MarketDataProvider):
         for ts, row in history_df.iterrows():
             py_ts = ts.to_pydatetime() if hasattr(ts, "to_pydatetime") else ts
             if py_ts.tzinfo is not None:
-                py_ts = py_ts.astimezone(timezone.utc).replace(tzinfo=None)
+                py_ts = py_ts.astimezone(UTC).replace(tzinfo=None)
 
             def _clean(v):
                 return float(v) if v is not None and v == v else None  # NaN check
@@ -525,7 +525,7 @@ class YFinanceProvider(MarketDataProvider):
                 for grade_date, row in actions.head(15).iterrows():
                     py_ts = grade_date.to_pydatetime() if hasattr(grade_date, "to_pydatetime") else grade_date
                     if py_ts.tzinfo is not None:
-                        py_ts = py_ts.astimezone(timezone.utc).replace(tzinfo=None)
+                        py_ts = py_ts.astimezone(UTC).replace(tzinfo=None)
                     data.actions.append(AnalystAction(
                         grade_date=py_ts,
                         firm=str(row.get("Firm", "")),
@@ -584,7 +584,7 @@ def _parse_iso_z(value: str | None) -> datetime | None:
     try:
         dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
         if dt.tzinfo is not None:
-            dt = dt.astimezone(timezone.utc).replace(tzinfo=None)
+            dt = dt.astimezone(UTC).replace(tzinfo=None)
         return dt
     except ValueError:
         return None

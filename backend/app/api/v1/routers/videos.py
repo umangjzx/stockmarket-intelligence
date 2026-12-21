@@ -69,36 +69,36 @@ async def process_video_url(
     
     Example: POST /api/v1/videos/process-url?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ
     """
-    from app.workers.tasks.discovery_tasks import process_single_video_url
-    
     # Extract video ID from URL
     import re
+
+    from app.workers.tasks.discovery_tasks import process_single_video_url
     patterns = [
         r'(?:v=|/)([0-9A-Za-z_-]{11}).*',  # Standard and short URLs
         r'(?:embed/)([0-9A-Za-z_-]{11})',   # Embed URLs
         r'^([0-9A-Za-z_-]{11})$',           # Just the ID
     ]
-    
+
     external_video_id = None
     for pattern in patterns:
         match = re.search(pattern, url)
         if match:
             external_video_id = match.group(1)
             break
-    
+
     if not external_video_id:
         from app.core.exceptions import ValidationError
         raise ValidationError(f"Could not extract video ID from URL: {url}")
-    
+
     # Check if already exists
     repo = VideoRepository(db)
     existing = await repo.find_by_external_id(external_video_id)
-    
+
     if existing:
         # Re-process existing video
         from app.workers.pipeline import enqueue_pipeline_from
         task_id = enqueue_pipeline_from(existing.id, "DISCOVERED")
-        
+
         return {
             "status": "reprocessing",
             "video_id": existing.id,
@@ -106,10 +106,10 @@ async def process_video_url(
             "task_id": task_id,
             "message": "Video already exists, re-triggering pipeline"
         }
-    
+
     # Trigger new video processing
     result = process_single_video_url.delay(url)
-    
+
     return {
         "status": "processing",
         "external_video_id": external_video_id,

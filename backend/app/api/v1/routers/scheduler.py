@@ -4,9 +4,10 @@ All require X-Admin-Key header.
 """
 
 from fastapi import APIRouter, Depends, Query
+
 from app.core.celery_app import celery_app
-from app.core.security import require_admin_key
 from app.core.exceptions import NotFoundError
+from app.core.security import require_admin_key
 
 router = APIRouter(
     prefix="/scheduler",

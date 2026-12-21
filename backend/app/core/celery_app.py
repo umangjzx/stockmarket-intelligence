@@ -36,13 +36,13 @@ celery_app.autodiscover_tasks(["app.workers.tasks"], force=True)
 
 # Force import to ensure all tasks are registered in the worker process
 def _import_all_tasks():
-    import app.workers.tasks.discovery_tasks   # noqa: F401
-    import app.workers.tasks.analysis_tasks    # noqa: F401
+    import app.workers.tasks.analysis_tasks  # noqa: F401
+    import app.workers.tasks.discovery_tasks  # noqa: F401
+    import app.workers.tasks.embedding_tasks  # noqa: F401
+    import app.workers.tasks.maintenance_tasks  # noqa: F401
+    import app.workers.tasks.market_data_tasks  # noqa: F401
+    import app.workers.tasks.report_tasks  # noqa: F401
     import app.workers.tasks.transcript_tasks  # noqa: F401
-    import app.workers.tasks.embedding_tasks   # noqa: F401
-    import app.workers.tasks.report_tasks      # noqa: F401
-    import app.workers.tasks.maintenance_tasks # noqa: F401
-    import app.workers.tasks.market_data_tasks # noqa: F401
 
 _import_all_tasks()
 

@@ -8,7 +8,6 @@ Two-pass approach:
    (analyst_consensus, conflicting_opinions, interesting_insights).
 """
 
-import json
 from datetime import UTC, date, datetime, timedelta
 
 from sqlalchemy import func, select
@@ -17,10 +16,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.logging import get_logger
 from app.models.company import Company, Ticker, VideoCompany
 from app.models.daily_report import DailyReport, ReportVideoLink
-from app.models.quote import Quote
 from app.models.sentiment import Sentiment, VideoTickerSentiment
 from app.models.summary import Summary
-from app.models.topic import Topic, VideoTopic
 from app.models.video import Video
 from app.providers.llm.base import LLMProvider
 
@@ -273,7 +270,8 @@ Return JSON:
                 response_format="json_object",
                 temperature=0.3,
             )
-            import re, json as _json
+            import json as _json
+            import re
             text = re.sub(r"```(?:json)?", "", resp.content).strip().rstrip("`").strip()
             return _json.loads(text)
         except Exception as exc:

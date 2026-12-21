@@ -6,11 +6,11 @@ No API costs, runs on your hardware.
 """
 
 import httpx
+from app.providers.embeddings.base import EmbeddingProvider
 
 from app.core.config import settings
 from app.core.exceptions import EmbeddingError
 from app.core.logging import get_logger
-from app.providers.embeddings.base import EmbeddingProvider
 
 logger = get_logger(__name__)
 
@@ -50,13 +50,13 @@ class OllamaEmbeddingProvider(EmbeddingProvider):
                     )
                     response.raise_for_status()
                     data = response.json()
-                    
+
                     embedding = data.get("embedding")
                     if not embedding:
-                        raise EmbeddingError(f"No embedding in Ollama response")
-                    
+                        raise EmbeddingError("No embedding in Ollama response")
+
                     results.append(embedding)
-                    
+
                 except httpx.HTTPError as exc:
                     raise EmbeddingError(f"Ollama embedding error: {exc}") from exc
                 except Exception as exc:

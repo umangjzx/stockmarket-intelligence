@@ -9,6 +9,8 @@ best-effort and will raise ExternalServiceError on a plan-restriction
 response, which the caller treats as "unavailable" rather than a hard error.
 """
 
+from datetime import UTC
+
 import httpx
 
 from app.core.config import settings
@@ -146,10 +148,10 @@ class TwelveDataProvider(MarketDataProvider):
         bars = []
         for row in data.get("values", []):
             try:
-                from datetime import datetime as _dt, timezone as _tz
+                from datetime import datetime as _dt
                 ts = _dt.fromisoformat(row["datetime"])
                 if ts.tzinfo is not None:
-                    ts = ts.astimezone(_tz.utc).replace(tzinfo=None)
+                    ts = ts.astimezone(UTC).replace(tzinfo=None)
             except (KeyError, ValueError):
                 continue
             bars.append(OHLCVBar(

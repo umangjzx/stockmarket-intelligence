@@ -18,6 +18,7 @@ logger = get_logger(__name__)
 async def _get_watched_tickers(session) -> list:
     """Distinct tickers present in any user's watchlist, with company_id for profile refresh."""
     from sqlalchemy import select
+
     from app.models.company import Ticker
     from app.models.user import WatchlistItem
 

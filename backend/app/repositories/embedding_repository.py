@@ -6,14 +6,11 @@ All vector similarity searches are expressed here so they can be swapped to
 a dedicated vector store later without touching service code.
 """
 
-from decimal import Decimal
 
 from sqlalchemy import bindparam, delete, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.embedding import Embedding
-from app.models.transcript import TranscriptSegment
-from app.models.video import Video
 
 
 class EmbeddingRepository:

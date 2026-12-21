@@ -12,7 +12,7 @@ from pydantic import BaseModel, EmailStr
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.exceptions import AuthenticationError, AlreadyExistsError
+from app.core.exceptions import AlreadyExistsError, AuthenticationError
 from app.core.security import (
     TokenData,
     create_access_token,

@@ -17,9 +17,9 @@ from youtube_transcript_api._errors import VideoUnavailable
 from app.core.exceptions import TranscriptionError
 from app.core.logging import get_logger
 from app.providers.transcription.base import (
+    TranscriptionProvider,
     TranscriptResult,
     TranscriptSegment,
-    TranscriptionProvider,
 )
 
 logger = get_logger(__name__)

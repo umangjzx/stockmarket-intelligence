@@ -9,8 +9,8 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.security import require_admin_key
 from app.core.exceptions import NotFoundError
+from app.core.security import require_admin_key
 from app.db.session import get_db
 from app.models.task_log import TaskLog
 from app.models.video import Video
@@ -43,7 +43,6 @@ async def pipeline_failures(
     db: AsyncSession = Depends(get_db),
 ) -> dict:
     """List FAILED videos with failure reason and retry count."""
-    from app.core.config import settings
     repo = VideoRepository(db)
     items, total = await repo.list_failed(page=page, page_size=page_size)
     return {
@@ -91,8 +90,9 @@ async def get_quota(db: AsyncSession = Depends(get_db)) -> dict:
     """Current usage across every external service this project calls, plus a
     7-day processing throughput figure — all Redis-counter-based except the
     video count, which is a real DB query."""
-    from app.core.config import settings
     from datetime import UTC, timedelta
+
+    from app.core.config import settings
 
     tracker = QuotaTracker()
     youtube_used = tracker.get_current_usage("youtube")

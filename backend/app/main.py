@@ -8,11 +8,11 @@ or in production:
     uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
 """
 
-import logging
 
-from fastapi import FastAPI, Request
+import uuid
+
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
 
 from app.core.config import settings
 from app.core.exceptions import (
@@ -22,8 +22,6 @@ from app.core.exceptions import (
     unhandled_exception_handler,
 )
 from app.core.logging import configure_logging, correlation_id_var, get_logger
-from fastapi import HTTPException
-import uuid
 
 # ── Configure logging on import ───────────────────────────────────────────────
 

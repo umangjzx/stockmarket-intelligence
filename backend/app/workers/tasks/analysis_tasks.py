@@ -34,10 +34,12 @@ def _make_task(name: str, method: str):
 
 
 async def _run(video_id: int, method: str) -> dict:
-    from app.db.session import create_worker_session
+    import asyncio
+    import random
+
     from app.core.config import settings
+    from app.db.session import create_worker_session
     from app.services.analysis_service import AnalysisService
-    import asyncio, random
 
     await asyncio.sleep(random.uniform(0.05, 0.3))
 

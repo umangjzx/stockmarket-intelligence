@@ -8,6 +8,7 @@ Reset daily at midnight UTC via a maintenance task.
 """
 
 import redis
+
 from app.core.config import settings
 from app.core.exceptions import QuotaExceededError
 from app.core.logging import get_logger

@@ -9,7 +9,6 @@ in services or repositories.
 from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
 
-
 # ── Domain Exceptions ─────────────────────────────────────────────────────────
 
 
