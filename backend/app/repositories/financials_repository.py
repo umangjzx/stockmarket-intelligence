@@ -31,15 +31,15 @@ class FinancialsRepository:
         self, ticker_id: int, data: RatiosData, source: str, fetched_at: datetime
     ) -> Ratios:
         existing = await self.get_ratios(ticker_id)
-        fields = dict(
-            pe_trailing=data.pe_trailing, pe_forward=data.pe_forward, peg_ratio=data.peg_ratio,
-            price_to_book=data.price_to_book, ev_to_ebitda=data.ev_to_ebitda,
-            roe=data.roe, roa=data.roa, roic=data.roic, debt_to_equity=data.debt_to_equity,
-            dividend_yield=data.dividend_yield, current_ratio=data.current_ratio,
-            quick_ratio=data.quick_ratio, eps_trailing=data.eps_trailing,
-            eps_forward=data.eps_forward, beta=data.beta,
-            source=source, fetched_at=fetched_at,
-        )
+        fields = {
+            "pe_trailing": data.pe_trailing, "pe_forward": data.pe_forward, "peg_ratio": data.peg_ratio,
+            "price_to_book": data.price_to_book, "ev_to_ebitda": data.ev_to_ebitda,
+            "roe": data.roe, "roa": data.roa, "roic": data.roic, "debt_to_equity": data.debt_to_equity,
+            "dividend_yield": data.dividend_yield, "current_ratio": data.current_ratio,
+            "quick_ratio": data.quick_ratio, "eps_trailing": data.eps_trailing,
+            "eps_forward": data.eps_forward, "beta": data.beta,
+            "source": source, "fetched_at": fetched_at,
+        }
         if existing:
             for key, value in fields.items():
                 setattr(existing, key, value)
@@ -122,22 +122,22 @@ class FinancialsRepository:
         fetched_at: datetime,
     ) -> Earnings:
         existing = await self.get_earnings(company_id)
-        fields = dict(
-            next_earnings_date=data.next_earnings_date,
-            eps_estimate_low=data.eps_estimate_low,
-            eps_estimate_avg=data.eps_estimate_avg,
-            eps_estimate_high=data.eps_estimate_high,
-            revenue_estimate_low=data.revenue_estimate_low,
-            revenue_estimate_avg=data.revenue_estimate_avg,
-            revenue_estimate_high=data.revenue_estimate_high,
-            history=[
+        fields = {
+            "next_earnings_date": data.next_earnings_date,
+            "eps_estimate_low": data.eps_estimate_low,
+            "eps_estimate_avg": data.eps_estimate_avg,
+            "eps_estimate_high": data.eps_estimate_high,
+            "revenue_estimate_low": data.revenue_estimate_low,
+            "revenue_estimate_avg": data.revenue_estimate_avg,
+            "revenue_estimate_high": data.revenue_estimate_high,
+            "history": [
                 {**asdict(h), "earnings_date": h.earnings_date.isoformat()}
                 for h in data.history
             ],
-            ai_summary=ai_summary,
-            source=source,
-            fetched_at=fetched_at,
-        )
+            "ai_summary": ai_summary,
+            "source": source,
+            "fetched_at": fetched_at,
+        }
         if existing:
             for key, value in fields.items():
                 setattr(existing, key, value)

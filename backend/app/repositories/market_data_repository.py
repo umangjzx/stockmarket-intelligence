@@ -35,27 +35,27 @@ class MarketDataRepository:
         self, ticker_id: int, data: QuoteData, source: str, fetched_at: datetime
     ) -> MarketQuote:
         existing = await self.get_quote(ticker_id)
-        fields = dict(
-            price=data.price,
-            change_abs=data.change_abs,
-            change_pct=data.change_pct,
-            open=data.open,
-            high=data.high,
-            low=data.low,
-            prev_close=data.prev_close,
-            volume=data.volume,
-            market_cap=data.market_cap,
-            week52_high=data.week52_high,
-            week52_low=data.week52_low,
-            bid=data.bid,
-            ask=data.ask,
-            vwap=data.vwap,
-            pre_market_price=data.pre_market_price,
-            after_hours_price=data.after_hours_price,
-            currency=data.currency,
-            source=source,
-            fetched_at=fetched_at,
-        )
+        fields = {
+            "price": data.price,
+            "change_abs": data.change_abs,
+            "change_pct": data.change_pct,
+            "open": data.open,
+            "high": data.high,
+            "low": data.low,
+            "prev_close": data.prev_close,
+            "volume": data.volume,
+            "market_cap": data.market_cap,
+            "week52_high": data.week52_high,
+            "week52_low": data.week52_low,
+            "bid": data.bid,
+            "ask": data.ask,
+            "vwap": data.vwap,
+            "pre_market_price": data.pre_market_price,
+            "after_hours_price": data.after_hours_price,
+            "currency": data.currency,
+            "source": source,
+            "fetched_at": fetched_at,
+        }
         if existing:
             for key, value in fields.items():
                 setattr(existing, key, value)
@@ -84,19 +84,19 @@ class MarketDataRepository:
         fetched_at: datetime,
     ) -> CompanyProfile:
         existing = await self.get_profile(company_id)
-        fields = dict(
-            description=data.description,
-            ceo=data.ceo,
-            headquarters=data.headquarters,
-            employees=data.employees,
-            website=data.website,
-            primary_exchange=data.primary_exchange,
-            ipo_date=data.ipo_date,
-            business_segments=data.business_segments or [],
-            source=source,
-            source_url=source_url,
-            fetched_at=fetched_at,
-        )
+        fields = {
+            "description": data.description,
+            "ceo": data.ceo,
+            "headquarters": data.headquarters,
+            "employees": data.employees,
+            "website": data.website,
+            "primary_exchange": data.primary_exchange,
+            "ipo_date": data.ipo_date,
+            "business_segments": data.business_segments or [],
+            "source": source,
+            "source_url": source_url,
+            "fetched_at": fetched_at,
+        }
         if existing:
             for key, value in fields.items():
                 setattr(existing, key, value)

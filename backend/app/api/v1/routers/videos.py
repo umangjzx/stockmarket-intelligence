@@ -66,7 +66,7 @@ async def process_video_url(
     """
     Process a single YouTube video by URL.
     Returns immediately with video_id and task_id for monitoring.
-    
+
     Example: POST /api/v1/videos/process-url?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ
     """
     # Extract video ID from URL

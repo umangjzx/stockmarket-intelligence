@@ -1,6 +1,5 @@
 """Health endpoint tests."""
 
-import pytest
 
 
 def test_health(client):

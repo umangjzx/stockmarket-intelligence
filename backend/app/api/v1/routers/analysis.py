@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.exceptions import NotFoundError
 from app.db.session import get_db
+from app.models.video import Video
 from app.repositories.analysis_repository import AnalysisRepository
 from app.repositories.video_repository import VideoRepository
 from app.schemas.analysis import (
@@ -41,7 +42,7 @@ _NOT_READY_MSG = (
 )
 
 
-async def _require_video(video_id: int, db: AsyncSession) -> None:
+async def _require_video(video_id: int, db: AsyncSession) -> Video:
     """Raise 404 if video doesn't exist."""
     repo = VideoRepository(db)
     video = await repo.get_by_id(video_id)

@@ -62,6 +62,8 @@ build-backend = "setuptools.build_meta"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.ruff.lint]
 select = [
     "E",   # pycodestyle errors
     "W",   # pycodestyle warnings
@@ -76,7 +78,7 @@ ignore = [
     "B008",  # function calls in argument defaults
 ]
 
-[tool.ruff.per-file-ignores]
+[tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
 
 [tool.mypy]
@@ -85,6 +87,12 @@ warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+# SQLAlchemy relationships use string forward references (Mapped["Video"]) that mypy cannot resolve without
+# TYPE_CHECKING imports; these are false positives, so they are silenced for the models only.
+module = "app.models.*"
+disable_error_code = ["name-defined"]
 
 [[tool.mypy.overrides]]
 module = [

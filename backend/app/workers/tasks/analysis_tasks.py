@@ -17,12 +17,12 @@ from app.core.logging import get_logger
 
 logger = get_logger(__name__)
 
-_RETRY_KWARGS = dict(
-    autoretry_for=(Exception,),
-    retry_backoff=True,
-    retry_backoff_max=300,
-    max_retries=3,
-)
+_RETRY_KWARGS = {
+    "autoretry_for": (Exception,),
+    "retry_backoff": True,
+    "retry_backoff_max": 300,
+    "max_retries": 3,
+}
 
 
 def _make_task(name: str, method: str):

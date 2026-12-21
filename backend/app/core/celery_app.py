@@ -7,6 +7,7 @@ Queue routing explicitly assigns each task to a named queue so resource-heavy ta
 """
 
 from celery import Celery
+from celery.schedules import crontab
 
 from app.core.config import settings
 
@@ -90,8 +91,6 @@ celery_app.conf.task_routes = {
 # Default beat schedule — in production, this should be seeded from a database-backed
 # scheduler (django-celery-beat style) so /scheduler API endpoints can mutate it at runtime.
 # For Phase 0, inline schedule is sufficient.
-
-from celery.schedules import crontab
 
 celery_app.conf.beat_schedule = {
     # "poll-all-channels": {  # disabled — requires YouTube API key
