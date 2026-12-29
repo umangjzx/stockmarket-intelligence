@@ -40,7 +40,11 @@ from app.models import (  # noqa: F401
 config = context.config
 
 # Override sqlalchemy.url from our Pydantic settings (uses sync DSN)
-config.set_main_option("sqlalchemy.url", settings.DATABASE_URL_SYNC)
+# Name the driver: SQLAlchemy 2.1+ maps plain postgresql:// to psycopg 3, but we install psycopg2.
+config.set_main_option(
+    "sqlalchemy.url",
+    settings.DATABASE_URL_SYNC.replace("postgresql://", "postgresql+psycopg2://", 1),
+)
 
 # Interpret the config file for Python logging.
 if config.config_file_name is not None:
